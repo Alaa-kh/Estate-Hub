@@ -1,0 +1,112 @@
+:root,
+[data-theme='light'] {
+  --color-bg: #f4f5f2;
+  --color-bg-elevated: #fbfbf9;
+  --color-bg-muted: #e8ebe6;
+  --color-surface: #0c1612;
+  --color-surface-soft: #15201b;
+  --color-ink: #101916;
+  --color-ink-muted: #5c6861;
+  --color-ink-inverse: #f3f5f2;
+  --color-accent: #1a4a38;
+  --color-accent-strong: #0f3226;
+  --color-accent-soft: #dce8e1;
+  --color-champagne: #b89a6a;
+  --color-warn: #8a6a2f;
+  --color-danger: #8f3d36;
+  --color-border: #d5dbd4;
+  --color-border-strong: #b4beb7;
+  --color-focus: #1a4a38;
+  --color-overlay: rgb(8 14 11 / 58%);
+  --color-hero-scrim-a: rgb(8 14 11 / 78%);
+  --color-hero-scrim-b: rgb(8 14 11 / 42%);
+  --color-hero-scrim-c: rgb(8 14 11 / 18%);
+  --color-hero-scrim-d: rgb(8 14 11 / 72%);
+  --shadow-sm: 0 1px 0 rgb(16 25 22 / 4%), 0 12px 32px rgb(16 25 22 / 5%);
+  --shadow-md: 0 2px 0 rgb(16 25 22 / 3%), 0 24px 56px rgb(16 25 22 / 9%);
+  --shadow-glow: 0 16px 40px rgb(26 74 56 / 14%);
+  --header-bg: rgb(244 245 242 / 86%);
+  --page-gradient:
+    radial-gradient(ellipse 70% 45% at 8% -10%, rgb(26 74 56 / 8%), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 100% 0%, rgb(184 154 106 / 7%), transparent 45%),
+    linear-gradient(180deg, #f7f8f5 0%, var(--color-bg) 38%, #eef1ed 100%);
+}
+
+[data-theme='dark'] {
+  --color-bg: #0a100d;
+  --color-bg-elevated: #121a16;
+  --color-bg-muted: #1a2320;
+  --color-surface: #060a08;
+  --color-surface-soft: #101814;
+  --color-ink: #eef2ef;
+  --color-ink-muted: #95a29a;
+  --color-ink-inverse: #f4f7f5;
+  --color-accent: #5fa882;
+  --color-accent-strong: #7fc49a;
+  --color-accent-soft: #173328;
+  --color-champagne: #c9b089;
+  --color-warn: #d4a35a;
+  --color-danger: #e06a5c;
+  --color-border: #25302b;
+  --color-border-strong: #36443d;
+  --color-focus: #7fc49a;
+  --color-overlay: rgb(2 5 4 / 74%);
+  --color-hero-scrim-a: rgb(2 5 4 / 86%);
+  --color-hero-scrim-b: rgb(2 5 4 / 52%);
+  --color-hero-scrim-c: rgb(2 5 4 / 24%);
+  --color-hero-scrim-d: rgb(2 5 4 / 82%);
+  --shadow-sm: 0 1px 0 rgb(0 0 0 / 35%), 0 12px 32px rgb(0 0 0 / 28%);
+  --shadow-md: 0 2px 0 rgb(0 0 0 / 30%), 0 28px 60px rgb(0 0 0 / 42%);
+  --shadow-glow: 0 16px 40px rgb(95 168 130 / 16%);
+  --header-bg: rgb(10 16 13 / 90%);
+  --page-gradient:
+    radial-gradient(ellipse 70% 45% at 10% -8%, rgb(95 168 130 / 12%), transparent 50%),
+    radial-gradient(ellipse 45% 35% at 100% 0%, rgb(201 176 137 / 6%), transparent 42%),
+    linear-gradient(180deg, #0d1410 0%, var(--color-bg) 42%, #080d0a 100%);
+}
+
+:root {
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-body: 'Outfit', 'Segoe UI', sans-serif;
+  --font-arabic: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: clamp(1.85rem, 3.2vw, 3.1rem);
+  --text-4xl: clamp(2.4rem, 6.5vw, 5.25rem);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+  --space-9: 7.5rem;
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1.25rem;
+
+  --container: 1320px;
+  --header-height: 4.5rem;
+  --transition-fast: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-med: 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 1100ms cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.25, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-med: 0ms;
+    --transition-slow: 0ms;
+  }
+}
