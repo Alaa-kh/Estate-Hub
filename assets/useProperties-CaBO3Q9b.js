@@ -1,0 +1,1 @@
+import{i as e}from"./StateMessage-CVT_cYJJ.js";import{t}from"./queryKeys-3DepL__s.js";import{t as n}from"./propertiesService-CKb8_UGj.js";function r(r){return e({queryKey:t.properties.list(r),queryFn:()=>n.list(r)})}export{r as t};
