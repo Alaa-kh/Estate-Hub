@@ -2,6 +2,7 @@ import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios'
 import { config } from '@/shared/config/env'
 import { STORAGE_KEYS } from '@/shared/constants/storageKeys'
 import { mapApiError } from '@/shared/errors/mapApiError'
+import { mockAdapter } from '@/shared/api/mock/mockAdapter'
 
 type TokenGetter = () => string | null
 type TokenSetter = (accessToken: string, refreshToken: string) => void
@@ -36,6 +37,7 @@ export const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  ...(config.useMockApi ? { adapter: mockAdapter } : {}),
 })
 
 apiClient.interceptors.request.use((requestConfig: InternalAxiosRequestConfig) => {
@@ -56,10 +58,11 @@ async function refreshAccessToken(): Promise<string | null> {
   }
 
   try {
-    const { data } = await axios.post<{
+    // Use apiClient so mock mode stays consistent; response interceptor skips refresh loops.
+    const { data } = await apiClient.post<{
       accessToken: string
       refreshToken: string
-    }>(`${config.apiBaseUrl}/auth/refresh`, { refreshToken })
+    }>('/auth/refresh', { refreshToken })
 
     setTokens(data.accessToken, data.refreshToken)
     return data.accessToken
@@ -73,8 +76,9 @@ apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
     const original = error.config as (InternalAxiosRequestConfig & { _retry?: boolean }) | undefined
+    const isRefreshCall = original?.url?.includes('/auth/refresh')
 
-    if (error.response?.status === 401 && original && !original._retry) {
+    if (error.response?.status === 401 && original && !original._retry && !isRefreshCall) {
       original._retry = true
 
       refreshPromise ??= refreshAccessToken().finally(() => {

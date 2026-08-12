@@ -5,8 +5,12 @@ import react from '@vitejs/plugin-react'
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url))
 
-export default defineConfig({
+// Must match the GitHub repo name: https://alaa-kh.github.io/Estate-Hub/
+const GITHUB_PAGES_BASE = '/Estate-Hub/'
+
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  base: mode === 'production' ? GITHUB_PAGES_BASE : '/',
   resolve: {
     alias: {
       '@': path.resolve(rootDir, './src'),
@@ -21,4 +25,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

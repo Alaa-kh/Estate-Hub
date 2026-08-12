@@ -42,6 +42,20 @@ npm run dev
 - `npm run dev:web` — frontend only
 - `npm run dev:api` — API only
 - `npm run build` — production build
+- `npm run build:pages` — production build + SPA `404.html` for GitHub Pages
+
+## GitHub Pages
+
+The site deploys automatically on every push to `main` via `.github/workflows/deploy-pages.yml`.
+
+**One-time setup in the GitHub repo:**
+
+1. Open **Settings → Pages**
+2. Under **Build and deployment → Source**, choose **GitHub Actions**
+
+Live URL: `https://alaa-kh.github.io/Estate-Hub/`
+
+GitHub Pages is static-only, so the production build uses an in-browser mock API (`VITE_USE_MOCK_API=true`) with the same demo accounts and seed listings. Local development still uses the Express API.
 
 ## Features
 
