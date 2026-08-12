@@ -46,12 +46,13 @@ npm run dev
 
 ## GitHub Pages
 
-The site deploys automatically on every push to `main` via `.github/workflows/deploy-pages.yml`.
+The built site is published to the `gh-pages` branch. Every push to `main` rebuilds and updates it via `.github/workflows/deploy-pages.yml`.
 
 **One-time setup in the GitHub repo:**
 
 1. Open **Settings → Pages**
-2. Under **Build and deployment → Source**, choose **GitHub Actions**
+2. **Source:** Deploy from a branch
+3. **Branch:** `gh-pages` / `/ (root)` → Save
 
 Live URL: `https://alaa-kh.github.io/Estate-Hub/`
 
